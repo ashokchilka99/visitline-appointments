@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4eb">
+    <title>Waiting room · Visitline</title>
+    <link rel="stylesheet" href="./display.css">
+    <script src="./display.js" type="module"></script>
+  </head>
+  <body>
+    <div class="display-shell">
+      <header class="display-header">
+        <a class="clinic-brand" href="./">
+          <svg class="clinic-mark" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect width="44" height="44" rx="14" fill="currentColor"/>
+            <path d="M22 31V13m0 14c-2.3-2.9-5.1-4.6-9-5m9 1c2.3-2.9 5.1-4.6 9-5m-9 2c-1.8-2.3-3.8-3.8-6.5-4.5" stroke="#d6eb8b" stroke-width="2.15" stroke-linecap="round"/>
+          </svg>
+          <span><strong>Oakwell</strong><small>Family Clinic</small></span>
+        </a>
+
+        <div class="display-header-end">
+          <div class="connection" id="connection" data-mode="connecting" role="status">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Connecting</span>
+          </div>
+          <div class="display-clock">
+            <time class="clock-time" id="clock-time">—</time>
+            <time class="clock-date" id="clock-date"></time>
+          </div>
+        </div>
+      </header>
+
+      <main class="display-main">
+        <section class="call-stage" aria-labelledby="stage-title" id="call-stage" data-state="preparing">
+          <div class="stage-content">
+            <p class="eyebrow stage-eyebrow">
+              <span class="stage-indicator" aria-hidden="true"></span>
+              <span id="stage-state">Waiting room</span>
+            </p>
+            <h1 class="stage-headline" id="stage-title">Preparing display</h1>
+            <p class="stage-patient" id="stage-patient" hidden></p>
+            <p class="stage-instruction" id="stage-instruction">Connecting to the clinic queue.</p>
+          </div>
+          <svg class="stage-art" viewBox="0 0 270 326" fill="none" aria-hidden="true">
+            <path d="M300 322C176 311 81 243 26 144m273 149C204 292 115 217 74 79m229 206C208 258 154 177 140 28m164 244C252 229 214 124 225 1" stroke="currentColor" stroke-width="1"/>
+            <path d="M302 327A165 165 0 0 1 139 164a167 167 0 0 1 167 161l-4 2Z" fill="currentColor" fill-opacity=".13"/>
+            <circle cx="225" cy="140" r="4" fill="currentColor"/>
+            <circle cx="90" cy="195" r="3" fill="currentColor"/>
+          </svg>
+        </section>
+
+        <div class="display-sidebar">
+          <section class="display-card queue-card" aria-labelledby="queue-title">
+            <p class="eyebrow">Clinic queue</p>
+            <div class="queue-content">
+              <p class="queue-count" id="waiting-count">—</p>
+              <h2 id="queue-title">Waiting to be called</h2>
+            </div>
+          </section>
+          <section class="display-card latest-card" aria-labelledby="latest-title">
+            <h2 class="eyebrow" id="latest-title">Latest update</h2>
+            <p class="latest-empty" id="latest-empty">Waiting for queue information.</p>
+            <div id="latest-details" hidden>
+              <div class="latest-summary">
+                <p class="latest-number" id="latest-number"></p>
+                <p class="latest-status" id="latest-status"></p>
+              </div>
+              <time class="latest-time" id="latest-time"></time>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="display-footer">
+        <a class="check-in-link" href="./">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m14 6-6 6 6 6M8 12h12"/>
+          </svg>
+          Patient check-in
+        </a>
+        <div class="display-tools" role="group" aria-label="Display audio">
+          <button class="display-option" type="button" id="sound-toggle" aria-pressed="false" title="Play a chime when staff call an appointment">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 7 6 10H3v4h3l4 3V7Zm4 2a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+            </svg>
+            <span>Chime</span><span class="option-state" aria-hidden="true">Off</span>
+          </button>
+          <button class="display-option" type="button" id="voice-toggle" aria-pressed="false" title="Speak appointment numbers when staff call them">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 9v6m4-9v12m4-15v18m4-14v10m4-8v6"/>
+            </svg>
+            <span>Voice</span><span class="option-state" aria-hidden="true">Off</span>
+          </button>
+        </div>
+      </footer>
+      <p class="visually-hidden" id="call-announcement" role="status"></p>
+      <noscript><p>Turn on JavaScript to see waiting-room updates.</p></noscript>
+    </div>
+  </body>
+</html>
