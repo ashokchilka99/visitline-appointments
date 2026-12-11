@@ -1,0 +1,17 @@
+{
+  "name": "visitline-appointments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Appointment registration and waiting-room display for the KeshavSoft practical assessment.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@keshavsoft/kschema": "1.18.1"
+  }
+}

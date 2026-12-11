@@ -1,0 +1,6 @@
+{
+  "columns": [
+    { "field": "pk", "type": "number", "primary": true, "isConsider": true },
+    { "field": "state", "isInput": true, "isConsider": true }
+  ]
+}
