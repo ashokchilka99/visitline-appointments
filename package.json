@@ -9,6 +9,7 @@
     "start": "node server.js",
     "demo": "node server.js --demo",
     "dev": "node --watch server.js",
+    "build:demo": "node scripts/build-demo.js",
     "test": "node --test"
   },
   "dependencies": {
