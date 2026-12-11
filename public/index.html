@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Visitline appointment desk for Oakwell Family Clinic.">
+  <title>Appointment desk · Visitline</title>
+  <link rel="stylesheet" href="./desk.css">
+  <script src="./desk.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="./index.html" aria-label="Visitline appointment desk">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>Visitline</strong><small>Oakwell Family Clinic</small></span>
+      </a>
+      <nav class="header-actions" aria-label="Clinic views">
+        <span class="connection-label" id="connection-label" data-state="connecting" role="status">Connecting</span>
+        <a class="button button-outline display-link" href="./display.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          <span>Waiting room display</span><span aria-hidden="true" class="link-arrow">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-width page-main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Appointment desk</h1>
+        <p>Register walk-ins and keep the waiting room moving.</p>
+      </div>
+      <dl class="hero-stats" aria-label="Queue totals">
+        <div><dt>Waiting</dt><dd id="waiting-count">0</dd></div>
+        <div><dt>Called</dt><dd id="called-count">0</dd></div>
+        <div><dt>Completed</dt><dd id="completed-count">0</dd></div>
+      </dl>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to register patients and manage the queue.</p></noscript>
+    <p class="notice" id="demo-notice" hidden>Use fictional names and mobile numbers in this public demo.</p>
+    <p class="visually-hidden" id="announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <div class="desk-grid">
+      <div class="desk-side">
+        <section class="card registration-card" aria-labelledby="form-heading">
+          <div class="card-heading">
+            <span class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-12v6m-3-3h6"/></svg>
+            </span>
+            <div><h2 id="form-heading">Register patient</h2><p>Issue the next queue number.</p></div>
+          </div>
+          <form class="registration-form" id="registration-form" method="post">
+            <div class="field">
+              <label for="patient-name">Full name</label>
+              <input type="text" id="patient-name" name="name" maxlength="80" required placeholder="e.g. Jamie Patel" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="patient-mobile">Mobile number</label>
+              <input type="tel" id="patient-mobile" name="mobile" inputmode="tel" maxlength="25" required placeholder="e.g. 202 555 0142" autocomplete="off">
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <div class="registration-actions">
+              <button class="button button-primary" type="submit" id="register-button">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span id="register-label">Add to queue</span>
+              </button>
+              <button class="button button-outline" id="cancel-edit" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card current-card" aria-labelledby="current-heading">
+          <div class="card-heading">
+            <span class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-7v10m5-13v16m5-13v10m4-7v4"/></svg>
+            </span>
+            <div><h2 id="current-heading">Now calling</h2><p>Patient called to the clinic room.</p></div>
+          </div>
+          <p id="current-empty" class="current-empty">No patient is being called.</p>
+          <div id="current-panel" class="current-panel" hidden>
+            <div class="current-patient">
+              <strong class="current-number" id="current-number"></strong>
+              <span class="current-name" id="current-name"></span>
+            </div>
+            <div class="current-actions">
+              <button class="button button-primary" type="button" id="complete-current">Complete visit</button>
+              <button class="button button-outline" type="button" id="return-current">Return to queue</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card queue-card" aria-labelledby="queue-heading">
+        <div class="queue-header">
+          <div class="card-heading">
+            <span class="heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            </span>
+            <div><h2 id="queue-heading">Patient queue</h2><p>Manage check-ins and appointments.</p></div>
+          </div>
+          <button class="button button-accent" type="button" id="call-next" disabled>
+            Call next patient
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="queue-toolbar">
+          <div class="status-filters" id="status-filters" role="group" aria-label="Filter by appointment status">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="waiting" aria-pressed="false">Waiting</button>
+            <button type="button" data-filter="called" aria-pressed="false">Called</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <div class="search-field">
+            <label class="visually-hidden" for="queue-search">Search patients</label>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.3 4.3"/></svg>
+            <input id="queue-search" type="search" placeholder="Search patients" autocomplete="off">
+          </div>
+        </div>
+        <div class="queue-table-wrap" role="region" aria-label="Patient queue table" tabindex="0">
+          <table class="queue-table">
+            <thead><tr><th scope="col">Number</th><th scope="col">Patient</th><th scope="col">Status</th><th scope="col">Registered</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="queue-rows"></tbody>
+          </table>
+        </div>
+        <div id="queue-empty" class="queue-empty">
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2 3h4l2-3h4m-16 0 2.9-6.8A2 2 0 0 1 8.7 4h6.6a2 2 0 0 1 1.8 1.2L20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+          </span>
+          <h3 id="queue-empty-title">The queue is empty</h3>
+          <p id="queue-empty-description">Register a patient to get started.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="remove-dialog" class="confirmation-dialog" aria-labelledby="remove-title" aria-describedby="remove-description">
+    <h2 id="remove-title">Remove appointment</h2>
+    <p id="remove-description">Remove this patient from the waiting queue?</p>
+    <div class="dialog-actions">
+      <button class="button button-outline" id="cancel-remove" type="button" autofocus>Cancel</button>
+      <button class="button button-danger" id="confirm-remove" type="button">Remove appointment</button>
+    </div>
+  </dialog>
+</body>
+</html>
