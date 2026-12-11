@@ -261,6 +261,15 @@ input::placeholder { color: #69786c; opacity: 1; }
 
 .form-error { margin: 0; color: #9d392f; font-size: 12px; font-weight: 620; }
 .form-error:empty { display: none; }
+.form-receipt {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #e8efdd;
+  color: #294c32;
+  font-size: 14px;
+  font-weight: 650;
+}
 
 .button, .row-action {
   display: inline-flex;

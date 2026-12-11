@@ -5,6 +5,7 @@ const form = $('registration-form');
 const nameField = $('patient-name');
 const mobileField = $('patient-mobile');
 const errors = $('form-error');
+const receipt = $('form-receipt');
 const table = $('queue-rows');
 const search = $('queue-search');
 const removal = $('remove-dialog');
@@ -139,8 +140,8 @@ function render(state) {
 
 function setEditor(entry) {
   editingId = entry?.id;
-  $('form-heading').textContent = entry ? 'Edit ' + entry.number : 'Register a patient';
-  $('register-label').textContent = entry ? 'Save changes' : 'Register patient';
+  $('form-heading').textContent = entry ? 'Edit ' + entry.number : 'Register patient';
+  $('register-label').textContent = entry ? 'Save changes' : 'Add to queue';
   $('cancel-edit').hidden = !entry;
   if (entry) {
     nameField.value = entry.name;
@@ -175,8 +176,13 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const patient = { name: nameField.value, mobile: mobileField.value };
   const isEditing = Boolean(editingId);
-  const success = await perform({ type: isEditing ? 'edit' : 'register', id: editingId, patient },
-    (entry) => (isEditing ? 'Saved ' : 'Registered ') + entry.number + ' for ' + entry.name + '.');
+  receipt.hidden = true;
+  const success = await perform({ type: isEditing ? 'edit' : 'register', id: editingId, patient }, (entry) => {
+    const message = (isEditing ? 'Saved ' : 'Registered ') + entry.number + ' for ' + entry.name + '.';
+    receipt.textContent = message;
+    receipt.hidden = false;
+    return message;
+  });
   if (success) {
     setEditor();
     nameField.focus();

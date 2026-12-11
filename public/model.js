@@ -71,7 +71,10 @@ export function changeQueue(state, operation, now = new Date().toISOString()) {
   }
 
   next.version += 1;
-  if (type !== 'remove') next.lastChangedId = entry.id;
+  if (type !== 'remove') {
+    next.lastChangedId = entry.id;
+    entry.updatedAt = now;
+  }
   else if (next.lastChangedId === entry.id) next.lastChangedId = next.entries.at(-1)?.id ?? null;
   return { state: next, entry };
 }
@@ -82,8 +85,8 @@ export function deskState(state, demo = false) {
 
 function publicEntry(entry) {
   if (!entry) return null;
-  const { id, number, name, status, createdAt, calledAt, completedAt } = entry;
-  return { id, number, name, status, createdAt, calledAt, completedAt };
+  const { id, number, name, status, createdAt, calledAt, completedAt, updatedAt } = entry;
+  return { id, number, name, status, createdAt, calledAt, completedAt, updatedAt };
 }
 
 export function displayState(state) {
